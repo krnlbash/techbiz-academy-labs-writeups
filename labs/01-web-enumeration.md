@@ -1,8 +1,8 @@
-# Lab 01 — Web Enumeration & Hidden Content
+# Lab 01 · Web Enumeration & Hidden Content
 
 **Category:** Web / Reconnaissance
 **Target:** `http://10.10.10.5`
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 
 ## Objectives
 - Fingerprint a web server from its headers
@@ -22,7 +22,7 @@ Response:
 Server: Apache/2.4.41 (Ubuntu)
 X-Powered-By: PHP/7.4.3
 ```
-The `Server` header discloses the web server software; `X-Powered-By` leaks the server-side language directly — a header that should be suppressed in production.
+The `Server` header discloses the web server software; `X-Powered-By` leaks the server-side language and should be turned off in production.
 
 ### 2. Read `robots.txt`
 ```bash
@@ -69,4 +69,4 @@ $DB_PASS = 'Summer2024!';
 ## Takeaways
 - `robots.txt` frequently discloses the exact paths an operator wanted hidden.
 - Backup files with predictable extensions (`.bak`, `.old`) left inside the webroot are a recurring, low-effort source of credential disclosure.
-- `X-Powered-By` and verbose `Server` headers give an attacker free reconnaissance — both should be stripped or minimized in production configs.
+- `X-Powered-By` and verbose `Server` headers give an attacker free reconnaissance. Both should be stripped or minimized in production configs.

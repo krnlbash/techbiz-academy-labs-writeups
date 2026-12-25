@@ -1,7 +1,7 @@
-# Lab 06 — SOC: Log Triage & Brute-Force Detection
+# Lab 06 · SOC: Log Triage & Brute-Force Detection
 
 **Category:** Blue Team / SOC
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 
 ## Objectives
 - List and open the authentication log
@@ -36,7 +36,7 @@ grep 203.0.113.66 auth.log
 ```
 47 matching lines
 ```
-All 47 FAILED entries originate from the single IP `203.0.113.66` — consistent with a scripted password-spray attack.
+All 47 FAILED entries originate from the single IP `203.0.113.66`, consistent with a scripted password-spray attack.
 
 ### 3. Confirm the successful login
 ```
@@ -46,7 +46,7 @@ grep SUCCESS auth.log
 SUCCESS login for r.malik from 203.0.113.66
 SUCCESS login for a.khan from 10.10.20.14
 ```
-`r.malik` authenticated successfully from the *same* attacking IP immediately after the failed spray — a clear account compromise. (`a.khan`'s success from an internal IP is unrelated, legitimate activity.)
+`r.malik` authenticated successfully from the *same* attacking IP immediately after the failed spray, a clear account compromise. (`a.khan`'s success from an internal IP is unrelated, legitimate activity.)
 
 ### 4. Record the verdict
 ```
@@ -70,5 +70,5 @@ TBS{brute_force_then_success}
 
 ## Takeaways
 - A high volume of `FAILED` entries from a single source IP against multiple usernames (`admin`, `administrator`, `root`...) followed by a `SUCCESS` is the textbook signature of a password spray / brute-force that eventually landed.
-- The immediately-following `sudo tar` command against `/srv/finance` shows the attacker moved straight to data staging post-compromise — worth flagging in the timeline for scope of impact.
+- The immediately-following `sudo tar` command against `/srv/finance` shows the attacker moved straight to data staging post-compromise, worth flagging in the timeline for scope of impact.
 - MFA is the single control that would have stopped this outright: even with a correctly guessed password, the login would fail without the second factor.

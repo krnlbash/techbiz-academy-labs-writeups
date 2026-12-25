@@ -1,8 +1,8 @@
-# Lab 09 — Active Directory: Finding the Path to Domain Admin
+# Lab 09 · Active Directory: Finding the Path to Domain Admin
 
 **Category:** Active Directory / Attack Path Mapping
 **Domain:** `TECHBIZ.LOCAL`
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 **Starting position:** Single low-privilege domain account.
 
 ## Objectives
@@ -47,7 +47,7 @@ User : svc_sql
 SPN  : MSSQLSvc/db01.techbiz.local:1433
 Group: Server Operators
 ```
-Any authenticated domain user can request a Kerberos service ticket for an account holding an SPN — no special privileges required. The ticket is encrypted with the service account's password hash, making it crackable entirely offline.
+Any authenticated domain user can request a Kerberos service ticket for an account holding an SPN. No special privileges required. The ticket is encrypted with the service account's password hash, making it crackable entirely offline.
 
 ### 4. Request the service ticket (Kerberoasting)
 ```
@@ -91,6 +91,6 @@ TBS{spn_to_domain_admin}
 | q5 | Flag | `TBS{spn_to_domain_admin}` |
 
 ## Takeaways
-- **Kerberoasting** requires zero elevated privileges — any authenticated domain user can request a TGS ticket for any account with an SPN. If that service account has a weak password, it cracks offline with no interaction with the domain controller beyond the initial ticket request (making it very hard to detect via failed-login monitoring).
-- The real vulnerability here isn't a software exploit — it's over-permissioned group membership. `svc_sql` being a member of `Server Operators` (a privileged built-in group that can manage services on domain controllers) turned a weak service-account password directly into Domain Admin-equivalent access.
+- **Kerberoasting** requires zero elevated privileges. Any authenticated domain user can request a TGS ticket for any account with an SPN. If that service account has a weak password, it cracks offline with no interaction with the domain controller beyond the initial ticket request (making it very hard to detect via failed-login monitoring).
+- The real vulnerability here isn't a software exploit. It's over-permissioned group membership. `svc_sql` being a member of `Server Operators` (a privileged built-in group that can manage services on domain controllers) turned a weak service-account password directly into Domain Admin-equivalent access.
 - Defensive fixes: use long, randomly generated passwords (25+ characters) or Group Managed Service Accounts (gMSAs) for any account holding an SPN; audit membership of privileged built-in groups like Server Operators, Backup Operators, and Print Operators regularly, since they're frequently overlooked paths to full domain compromise.

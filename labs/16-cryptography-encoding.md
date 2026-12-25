@@ -1,7 +1,7 @@
-# Lab 16 — Cryptography & Encoding: Telling Them Apart
+# Lab 16 · Cryptography & Encoding: Telling Them Apart
 
 **Category:** Cryptography Fundamentals
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 
 ## Objectives
 - List the sample strings
@@ -80,7 +80,7 @@ concept
 | q5 | Flag (from decoding the hex sample) | `TBS{encoding_is_not_encryption}` |
 
 ## Takeaways
-- **Encoding** (Base64, hex, URL-encoding) is a reversible transformation for representing data in a different format — anyone can decode it, no key required. It provides *zero* confidentiality and should never be treated as a security control.
-- **Encryption** requires a key; without it, ciphertext cannot practically be reversed (for strong algorithms). A Caesar cipher is a toy exception — with only 25 possible shifts, it's trivially brute-forced and offers no real security either, useful mainly as a teaching example of *weak* "encryption."
-- **Hashing** is fundamentally different from both: it's a one-way function, deliberately non-reversible by design. There is no decode operation — the only way to "recover" the input from a hash is to guess candidate inputs, hash each one, and check for a match (cracking), which is why hash speed and salting matter so much for password storage.
-- Conflating these three (calling Base64 "encryption," assuming a hash can be "decrypted") is one of the most common and consequential misunderstandings in security — it leads to false confidence that data is protected when it is merely encoded or hashed inappropriately for the use case.
+- **Encoding** (Base64, hex, URL-encoding) is a reversible transformation for representing data in a different format. Anyone can decode it, no key required. It provides *zero* confidentiality and should never be treated as a security control.
+- **Encryption** requires a key; without it, ciphertext cannot practically be reversed (for strong algorithms). A Caesar cipher is a toy exception. With only 25 possible shifts, it's trivially brute-forced and offers no real security either, useful mainly as a teaching example of *weak* "encryption."
+- **Hashing** is fundamentally different from both: it's a one-way function, deliberately non-reversible by design. There is no decode operation. The only way to "recover" the input from a hash is to guess candidate inputs, hash each one, and check for a match (cracking), which is why hash speed and salting matter so much for password storage.
+- Conflating these three (calling Base64 "encryption," assuming a hash can be "decrypted") is one of the most common and consequential misunderstandings in security. It leads to false confidence that data is protected when it is merely encoded or hashed inappropriately for the use case.

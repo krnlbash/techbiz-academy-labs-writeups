@@ -1,7 +1,7 @@
-# Lab 10 — Cloud Misconfiguration: Buckets, Roles & Metadata
+# Lab 10 · Cloud Misconfiguration: Buckets, Roles & Metadata
 
 **Category:** Cloud Security / AWS
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 
 ## Objectives
 - List the public storage bucket
@@ -33,7 +33,7 @@ App instance role: app-server-role
 Metadata service: IMDSv1 still enabled (TODO: enforce IMDSv2)
 TBS{public_bucket_to_role_takeover}
 ```
-The public bucket alone leaked the application's IAM role name and confirmed IMDSv1 was still active — exactly what's needed for the next step of the chain.
+The public bucket alone leaked the application's IAM role name and confirmed IMDSv1 was still active, exactly what's needed for the next step of the chain.
 
 ### 3. Reach the instance metadata service (SSRF)
 ```bash
@@ -67,7 +67,7 @@ aws iam list-role-policies app-server-role
 - iam:PassRole on *
 >> secretsmanager:GetSecretValue on * is the dangerous one.
 ```
-`secretsmanager:GetSecretValue on *` means this stolen role can read *every* secret in Secrets Manager for the account, and `iam:PassRole on *` opens further privilege-escalation paths — turning a single public S3 bucket into effectively account-wide compromise.
+`secretsmanager:GetSecretValue on *` means this stolen role can read *every* secret in Secrets Manager for the account, and `iam:PassRole on *` opens further privilege-escalation paths, turning a single public S3 bucket into effectively account-wide compromise.
 
 ## Answers
 | Q | Question | Answer |
@@ -79,7 +79,7 @@ aws iam list-role-policies app-server-role
 | q5 | Flag | `TBS{public_bucket_to_role_takeover}` |
 
 ## Takeaways
-- This chain — **public bucket → leaked role name → SSRF to IMDS → stolen temporary credentials → over-permissioned role** — is one of the most common real-world cloud breach patterns (it's essentially the Capital One 2019 breach pattern).
-- IMDSv1 requires no token and no special header, so any SSRF vulnerability in an application running on the instance can be trivially escalated to full credential theft. **IMDSv2** requires a session token obtained via a `PUT` request first, which most SSRF primitives (typically limited to `GET`) cannot perform — making it a strong, low-cost mitigation.
+- This chain (**public bucket → leaked role name → SSRF to IMDS → stolen temporary credentials → over-permissioned role**) shows how small mistakes stack up. The metadata and over-permissioned role part is close to what happened at Capital One in 2019.
+- IMDSv1 requires no token and no special header, so any SSRF vulnerability in an application running on the instance can be trivially escalated to full credential theft. **IMDSv2** requires a session token obtained via a `PUT` request first, which most SSRF primitives (typically limited to `GET`) cannot perform, making it a strong, low-cost mitigation.
 - Least-privilege IAM policy scoping (avoiding `*` resources, especially for `secretsmanager:GetSecretValue` and `iam:PassRole`) limits blast radius even if credentials are stolen.
-- A public bucket is rarely the "whole" finding — the real severity comes from what it enables downstream. Always trace the chain to its actual impact rather than stopping at the initial misconfiguration.
+- A public bucket is rarely the whole finding. The real severity comes from what it enables downstream. Always trace the chain to its actual impact rather than stopping at the initial misconfiguration.

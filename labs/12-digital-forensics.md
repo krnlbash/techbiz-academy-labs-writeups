@@ -1,7 +1,7 @@
-# Lab 12 — Digital Forensics: Reconstructing What Happened
+# Lab 12 · Digital Forensics: Reconstructing What Happened
 
 **Category:** Digital Forensics & Incident Response (DFIR)
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 
 ## Objectives
 - Review the evidence details
@@ -33,7 +33,7 @@ Acquisition : 9f2c...a11e
 Recomputed  : 9f2c...a11e
 [+] MATCH — evidence integrity intact.
 ```
-Recomputing and comparing the hash proves the image has not been altered since acquisition — this is what makes the evidence defensible/admissible; a mismatch would mean the chain of custody is broken.
+Recomputing and comparing the hash proves the image has not been altered since acquisition. This is what makes the evidence defensible/admissible; a mismatch would mean the chain of custody is broken.
 
 ### 3. List files including deleted entries
 ```
@@ -46,7 +46,7 @@ svc.exe
 prefetch.db
 >> Entries marked * are deleted but still recoverable.
 ```
-File system metadata (the inode/MFT entry) for `x.tgz` still exists even though it was deleted — the entry is simply marked as unallocated, not wiped.
+File system metadata (the inode/MFT entry) for `x.tgz` still exists even though it was deleted. The entry is simply marked as unallocated, not wiped.
 
 ### 4. Recover the deleted file
 ```
@@ -60,7 +60,7 @@ Recovered archive listing:
 Persistence artefact: HKCU\...\Run\WinUpdateSvc
 TBS{deleted_is_not_gone}
 ```
-Because the underlying disk blocks were never overwritten by new data, the file carves cleanly from unallocated space — confirming both the staged finance data and the registry Run-key persistence artefact.
+Because the underlying disk blocks were never overwritten by new data, the file carves cleanly from unallocated space, confirming both the staged finance data and the registry Run-key persistence artefact.
 
 ### 5. Build the artefact timeline
 ```
@@ -86,5 +86,5 @@ timeline
 
 ## Takeaways
 - Hashing the acquired image immediately and re-verifying before analysis is a foundational forensic principle: it proves the evidence hasn't been tampered with and preserves chain-of-custody defensibility, especially if findings ever need to hold up legally.
-- "Deleting" a file on most filesystems only removes the directory/metadata pointer to it — the actual data blocks remain on disk (in unallocated space) until overwritten by new writes. This is why deleted files are frequently recoverable in forensic investigations, sometimes long after deletion.
-- Building a unified artefact timeline (correlating process execution, persistence creation, exfiltration, and deletion events) is what turns isolated findings into a coherent incident narrative — essential for both root-cause analysis and any legal/HR follow-up.
+- "Deleting" a file on most filesystems only removes the directory/metadata pointer to it. The actual data blocks remain on disk (in unallocated space) until overwritten by new writes. This is why deleted files are frequently recoverable in forensic investigations, sometimes long after deletion.
+- Building a unified artefact timeline (correlating process execution, persistence creation, exfiltration, and deletion events) is what turns isolated findings into a coherent incident narrative, essential for both root-cause analysis and any legal/HR follow-up.

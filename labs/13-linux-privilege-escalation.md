@@ -1,7 +1,7 @@
-# Lab 13 — Linux Privilege Escalation: From User to Root
+# Lab 13 · Linux Privilege Escalation: From User to Root
 
 **Category:** Post-Exploitation / Privilege Escalation
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 **Starting position:** Low-privilege shell as `student` on a compromised host.
 
 ## Objectives
@@ -22,7 +22,7 @@ sudo -l
 User student may run the following commands on files01:
 (root) NOPASSWD: /usr/bin/find
 ```
-`find` is a well-known GTFOBins entry — it supports `-exec`, which sudo will run as root with no password prompt.
+`find` is a well-known GTFOBins entry. It supports `-exec`, which sudo will run as root with no password prompt.
 
 ### 2. Enumerate SUID binaries
 ```
@@ -34,7 +34,7 @@ suid
 /bin/mount
 /usr/bin/nmap  <-- unusual
 ```
-`nmap` carrying the SUID bit is highly unusual and itself a separate escalation vector (older nmap versions support an interactive mode that can spawn a root shell) — flagged for hardening even though it wasn't the path exploited here.
+`nmap` carrying the SUID bit is highly unusual and itself a separate escalation vector (older nmap versions support an interactive mode that can spawn a root shell). Flagged for hardening even though it wasn't the path exploited here.
 
 ### 3. Review scheduled jobs
 ```
@@ -43,7 +43,7 @@ crontab
 ```
 */5 * * * * root /opt/backup.sh
 ```
-A root-owned cron job running every five minutes — worth checking the target script's permissions.
+A root-owned cron job running every five minutes, so it's worth checking the target script's permissions.
 
 ### 4. Find a writable file root executes
 ```
@@ -52,7 +52,7 @@ writable
 ```
 /opt/backup.sh (root-owned job, world-writable: -rwxrwxrwx)
 ```
-`backup.sh` is owned by root but has `777` permissions — any local user can edit it, and root will execute the edited contents on the next cron tick.
+`backup.sh` is owned by root but has `777` permissions. Any local user can edit it, and root will execute the edited contents on the next cron tick.
 
 ### 5. Escalate to root
 ```
@@ -93,7 +93,7 @@ harden
 | q5 | Flag | `TBS{sudo_find_is_a_root_shell}` |
 
 ## Takeaways
-- Root is almost never won through a novel exploit — it's almost always a misconfiguration: an overly permissive `sudo` rule, a needlessly SUID binary, or a privileged process trusting a file an unprivileged user can modify.
-- [GTFOBins](https://gtfobins.github.io/) is the standard reference for which common Unix binaries can be abused for privilege escalation when granted excess sudo/SUID rights — checking `sudo -l` output and SUID listings against it should be a reflexive first step on any Linux box.
-- A root-owned cron job pointing at a world-writable script is functionally identical to giving every local user root — the fix is simple and should be routine: `chmod 750` (or stricter) on any script executed by a privileged scheduler, and audit ownership/permissions on everything root touches on a schedule.
-- Least privilege is the unifying theme across every vector found in this lab — each one is a case of a capability granted more broadly than the actual need required.
+- Root is almost never won through a novel exploit. It's almost always a misconfiguration: an overly permissive `sudo` rule, a needlessly SUID binary, or a privileged process trusting a file an unprivileged user can modify.
+- [GTFOBins](https://gtfobins.github.io/) is the standard reference for which common Unix binaries can be abused for privilege escalation when granted excess sudo/SUID rights. Checking `sudo -l` output and SUID listings against it should be a reflexive first step on any Linux box.
+- A root-owned cron job pointing at a world-writable script is functionally identical to giving every local user root. The fix is simple and should be routine: `chmod 750` (or stricter) on any script executed by a privileged scheduler, and audit ownership/permissions on everything root touches on a schedule.
+- Least privilege is the unifying theme across every vector found in this lab. Each one is a case of a capability granted more broadly than the actual need required.

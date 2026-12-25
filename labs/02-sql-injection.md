@@ -1,8 +1,8 @@
-# Lab 02 — SQL Injection: From Error to Data
+# Lab 02 · SQL Injection: From Error to Data
 
 **Category:** Web / Database
 **Target:** `http://10.10.10.5/product.php?id=1`
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 
 ## Objectives
 - Trigger a database error to confirm injection
@@ -21,7 +21,7 @@ sqli 1'
 ERROR 1064 (42000): You have an error in your SQL syntax; check the manual
 that corresponds to your MySQL 5.7.33 server version...
 ```
-The unescaped single quote broke the query — the `id` parameter is directly concatenated into SQL. The error message also disclosed the database engine and version.
+The unescaped single quote broke the query. The `id` parameter is directly concatenated into SQL. The error message also disclosed the database engine and version.
 
 ### 2. Determine column count
 ```
@@ -81,5 +81,5 @@ sqli 1' UNION SELECT 1,note,3 FROM notes-- -
 ## Takeaways
 - A single unescaped quote is enough to prove classic error-based injection.
 - `ORDER BY` is the standard, low-noise way to fingerprint column count before attempting a `UNION SELECT`.
-- Once column count and reflection are confirmed, `information_schema` gives full schema visibility — table names, column names, and ultimately the data itself — all without any authentication.
+- Once column count and reflection are confirmed, `information_schema` gives full schema visibility (table names, column names and then the data itself), all without logging in.
 - Parameterized queries / prepared statements are the fix; string concatenation of user input into SQL is the root cause every time.

@@ -1,8 +1,8 @@
-# Lab 15 — OSINT: Mapping a Target Before You Touch It
+# Lab 15 · OSINT: Mapping a Target Before You Touch It
 
 **Category:** Open-Source Intelligence / Passive Reconnaissance
 **Target:** `example-corp.com` (simulated dataset)
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 
 ## Objectives
 - Pull the registration record
@@ -36,7 +36,7 @@ MX  example-corp.com          mail.example-corp.com
 TXT example-corp.com          "v=spf1 include:_spf.example.com ~all"
 >> SPF present. DKIM selector found. NO DMARC record — spoofing is easier without it.
 ```
-An SPF record without a corresponding DMARC record means there's no policy telling receiving mail servers what to do with messages that fail SPF/DKIM alignment — making the domain considerably easier to spoof for phishing.
+An SPF record without a corresponding DMARC record means there's no policy telling receiving mail servers what to do with messages that fail SPF/DKIM alignment, making the domain considerably easier to spoof for phishing.
 
 ### 3. Passive subdomain discovery
 ```
@@ -49,7 +49,7 @@ vpn.example-corp.com      203.0.113.12
 dev.example-corp.com      203.0.113.44   <-- non-production
 legacy.example-corp.com   203.0.113.45
 ```
-`dev.example-corp.com` stands out as a forgotten/non-production environment — these are frequently under-hardened compared to production and a common entry point.
+`dev.example-corp.com` stands out as a forgotten/non-production environment. These are frequently under-hardened compared to production and a common entry point.
 
 ### 4. Email address format
 ```
@@ -61,7 +61,7 @@ a.khan@example-corp.com
 r.malik@example-corp.com
 >> Format is first.lastname — enough to guess any employee address.
 ```
-Once the naming convention is known, any employee's corporate email can be predicted from their public name alone (e.g. from LinkedIn) — useful for both phishing simulation and legitimate red-team targeting.
+Once the naming convention is known, any employee's corporate email can be predicted from their public name alone (e.g. from LinkedIn), useful for both phishing simulation and legitimate red-team targeting.
 
 ### 5. Breach data check
 ```
@@ -89,11 +89,11 @@ TBS{public_data_is_attack_surface}
 | q1 | Organisation email format | `first.last` |
 | q2 | Subdomain that looks like a forgotten test environment | `dev.example-corp.com` |
 | q3 | Mail security record missing from DNS | `DMARC` |
-| q4 | Why passive OSINT is legally safer than active scanning | `no contact` (queries only third-party public records — never touches the target's own systems) |
+| q4 | Why passive OSINT is legally safer than active scanning | `no contact` (queries only third-party public records, never touches the target's own systems) |
 | q5 | Flag | `TBS{public_data_is_attack_surface}` |
 
 ## Takeaways
-- Passive reconnaissance (WHOIS, DNS records, certificate transparency logs, public code repositories, breach-data aggregators) builds a substantial attack surface picture without ever sending a single packet to the target's own infrastructure — which is precisely why it doesn't require prior authorization the way active scanning does.
-- A missing DMARC record, even with SPF/DKIM present, leaves a meaningful spoofing gap — all three should be configured together (SPF + DKIM + DMARC with an enforcement policy) for real protection.
-- Forgotten subdomains (`dev.`, `legacy.`, `staging.`) discovered via passive sources are consistently one of the highest-value findings in real engagements — they're frequently unpatched, unmonitored, and running outdated software compared to production.
-- Public code repositories are a recurring source of hardcoded secrets, internal hostnames, and infrastructure details — even a single old commit (`deploy.sh` here) can leak information long after the "current" state of a repo looks clean.
+- Passive reconnaissance (WHOIS, DNS records, certificate transparency logs, public code repositories, breach-data aggregators) builds a substantial attack surface picture without ever sending a single packet to the target's own infrastructure, which is precisely why it doesn't require prior authorization the way active scanning does.
+- A missing DMARC record, even with SPF/DKIM present, leaves a meaningful spoofing gap. All three should be configured together (SPF + DKIM + DMARC with an enforcement policy) for real protection.
+- Forgotten subdomains (`dev.`, `legacy.`, `staging.`) are worth a close look, because they often get less patching and monitoring than production.
+- Public code repositories are a recurring source of hardcoded secrets, internal hostnames, and infrastructure details. Even a single old commit (`deploy.sh` here) can leak information long after the "current" state of a repo looks clean.

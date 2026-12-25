@@ -1,8 +1,8 @@
-# Bonus — SMB Share Enumeration (Host Discovery to Data Read)
+# Bonus · SMB Share Enumeration (Host Discovery to Data Read)
 
 **Category:** Network Enumeration / SMB
 **Target range:** `10.10.10.0/24`
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 
 ## Objectives
 - Discover live hosts on the subnet
@@ -69,6 +69,6 @@ TBS{null_session_exposes_share}
 | q5 | Flag | `TBS{null_session_exposes_share}` |
 
 ## Takeaways
-- Anonymous/null SMB sessions on a legacy SMBv1 host let an unauthenticated attacker enumerate share names and read file contents with zero credentials — one of the oldest and still most common internal-network findings.
-- A "public" share sitting alongside sensitive shares on the same unauthenticated listing is exactly the kind of misconfiguration that escalates quickly — the handover note itself flags that finance exports specifically should never land here.
+- Anonymous/null SMB sessions on a legacy SMBv1 host let an unauthenticated attacker enumerate share names and read file contents with zero credentials, one of the oldest and still most common internal-network findings.
+- A "public" share sitting alongside sensitive shares on the same unauthenticated listing is exactly the kind of misconfiguration that escalates quickly. The handover note itself flags that finance exports specifically should never land here.
 - Remediation: restrict/disable null sessions (`RestrictAnonymous` on Windows), disable SMBv1 entirely, and apply least-privilege share permissions rather than relying on "nobody will look."

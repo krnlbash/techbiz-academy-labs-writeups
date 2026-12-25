@@ -1,7 +1,7 @@
-# Lab 08 — SOC: Incident Response & Containment
+# Lab 08 · SOC: Incident Response & Containment
 
 **Category:** Blue Team / Incident Response
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 **Context:** Direct continuation of the compromise from Lab 06 (r.malik's VPN account brute-forced and taken over).
 
 ## Objectives
@@ -31,7 +31,7 @@ This single log shows the full post-compromise chain: data staging → obfuscate
 ```
 grep schtasks process.log
 ```
-A scheduled task (`WinUpdateSvc`, disguised as a legitimate Windows update service) was created to run `svc.exe` on every logon — a standard, low-noise persistence technique on Windows.
+A scheduled task (`WinUpdateSvc`, disguised as a legitimate Windows update service) was created to run `svc.exe` on every logon, a standard, low-noise persistence technique on Windows.
 
 ### 3. Identify the exfiltration destination
 ```
@@ -77,6 +77,6 @@ TBS{contain_before_eradicate}
 | q5 | Flag | `TBS{contain_before_eradicate}` |
 
 ## Takeaways
-- Persistence (scheduled task) and privilege escalation (rogue local admin) both happened within ~5 minutes of initial compromise — dwell time before detection matters enormously.
+- Persistence (scheduled task) and privilege escalation (rogue local admin) both happened within ~5 minutes of the compromise, so how fast you detect it matters a lot.
 - **Order of operations is critical in IR:** isolate/contain first, preserve volatile evidence, *then* eradicate. Removing malware or the rogue account before isolating the host risks tipping off the attacker (who may re-establish access) and destroys forensic artifacts needed for the timeline and root-cause analysis.
-- This maps directly to the NIST SP 800-61 lifecycle: Preparation → Detection & Analysis → **Containment, Eradication & Recovery** → Post-Incident Activity. Host isolation sits squarely in the Containment sub-phase, which must precede Eradication.
+- This matches the NIST SP 800-61 Rev. 2 lifecycle: Preparation → Detection & Analysis → **Containment, Eradication & Recovery** → Post-Incident Activity. Host isolation sits squarely in the Containment sub-phase, which must precede Eradication.

@@ -1,8 +1,8 @@
-# Lab 05 — EternalBlue (MS17-010): Identify, Exploit, Report
+# Lab 05 · EternalBlue (MS17-010): Identify, Exploit, Report
 
 **Category:** Exploitation / SMB
 **Target:** `10.10.10.12` (files01, Windows Server 2008 R2)
-**Environment:** TechBiz Security Academy — simulated practice range (exploit fully simulated, no real host contacted)
+**Environment:** TechBiz Security Academy, simulated practice range (exploit fully simulated, no real host contacted)
 
 ## Objectives
 - Confirm MS17-010 with an nmap script scan
@@ -36,7 +36,7 @@ check
 ```
 [+] 10.10.10.12:445 - Host is likely VULNERABLE to MS17-010!
 ```
-Running `check` before `exploit` is standard practice — firing a memory-corruption exploit blind risks crashing the target and destroying the very access being sought.
+Running `check` before `exploit` is standard practice, because running it blind can crash the target.
 
 ### 3. Run the exploit
 ```
@@ -54,7 +54,7 @@ whoami
 ```
 Server username: NT AUTHORITY\SYSTEM
 ```
-EternalBlue achieves kernel-level code execution via the SMBv1 buffer overflow, landing directly at `SYSTEM` — the highest privilege level on the host — with zero credentials used.
+EternalBlue achieves kernel-level code execution via the SMBv1 buffer overflow, landing directly at `SYSTEM`, the highest privilege level on the host, with zero credentials used.
 
 ### 5. Read the proof file
 ```
@@ -81,6 +81,6 @@ remediation
 | q5 | Flag | `TBS{ms17_010_system_shell}` |
 
 ## Takeaways
-- MS17-010 (EternalBlue) is one of the most consequential vulnerabilities in modern history — it enabled WannaCry and NotPetya — precisely because it grants unauthenticated, pre-auth SYSTEM-level RCE over a protocol (SMBv1) still enabled by default on legacy Windows builds.
-- `check` before `exploit` is a non-negotiable habit in real engagements: memory-corruption exploits can crash services or entire hosts if fired without verification.
-- Remediation is straightforward and highly effective: patch (MS17-010), and disable SMBv1 entirely wherever it isn't a hard dependency — it should not be running on any modern network.
+- EternalBlue is what WannaCry and NotPetya used to spread. It needs no login and lands as SYSTEM, which is why it did so much damage.
+- Always run the check first. This kind of bug can crash the service or the whole host.
+- Remediation is straightforward and highly effective: patch (MS17-010), and disable SMBv1 entirely wherever it isn't a hard dependency. It should not be running on any modern network.

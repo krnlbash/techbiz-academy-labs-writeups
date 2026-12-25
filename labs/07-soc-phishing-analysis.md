@@ -1,7 +1,7 @@
-# Lab 07 — SOC: Phishing Email Analysis
+# Lab 07 · SOC: Phishing Email Analysis
 
 **Category:** Blue Team / Email Security
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 
 ## Objectives
 - Open the reported email
@@ -41,10 +41,10 @@ grep Authentication-Results email.eml
 ```
 spf=fail (sender IP is 203.0.113.201); dkim=none; dmarc=fail action=quarantine
 ```
-SPF fails, DKIM is absent, and DMARC fails — none of the three core email-authentication mechanisms pass.
+SPF fails, DKIM is absent, and DMARC fails, so none of the three email checks pass.
 
 ### 3. Identify the real sending domain / lookalike
-The `From` display name reads "TechBiz IT Support" but the actual address (`it-support@techbiz-secure-login.com`) and the `Received` header both resolve to a **lookalike domain**, `techbiz-secure-login.com` — registered to imitate the legitimate `techbiz-sec.com`.
+The `From` display name reads "TechBiz IT Support" but the actual address (`it-support@techbiz-secure-login.com`) and the `Received` header both resolve to a **lookalike domain**, `techbiz-secure-login.com`, registered to imitate the legitimate `techbiz-sec.com`.
 
 ### 4. Extract the real payload link
 ```
@@ -54,7 +54,7 @@ The visible link text reads `https://mail.techbiz-sec.com/owa` (the legitimate-l
 ```
 https://techbiz-secure-login.com/owa/verify?id=8842
 ```
-Classic link-text/href mismatch — the anchor text is spoofed to build trust while the real destination is the attacker's lookalike domain.
+The text shows a trusted address, but the link goes to the attacker's lookalike domain.
 
 ### 5. Record the verdict
 ```
@@ -80,5 +80,5 @@ TBS{spf_fail_lookalike_domain}
 ## Takeaways
 - All three authentication mechanisms failing simultaneously (SPF fail, no DKIM, DMARC fail) is an extremely strong phishing signal on its own, before even reading the body.
 - Domain age (6 days old) combined with a lookalike hostname is a classic newly-registered-domain (NRD) indicator commonly used in threat intel scoring.
-- Always compare visible link text against the actual `href` target — display text is attacker-controlled and proves nothing about the real destination.
+- Always compare visible link text against the actual `href` target. Display text is attacker-controlled and proves nothing about the real destination.
 - Response order matters: block/quarantine the sending domain org-wide first to protect other recipients, then purge delivered copies, then reset credentials for anyone confirmed to have clicked.

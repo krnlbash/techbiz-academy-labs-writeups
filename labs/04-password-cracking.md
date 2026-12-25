@@ -1,7 +1,7 @@
-# Lab 04 — Password Cracking: Hashes & Wordlists
+# Lab 04 · Password Cracking: Hashes & Wordlists
 
 **Category:** Credential Attacks
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 
 ## Objectives
 - List the captured hashes
@@ -54,7 +54,7 @@ Summary note: TBS{unsalted_md5_falls_in_seconds}
 ```
 hashcat -m 0 25d55ad283aa400af464c76d713c07ad rockyou.txt
 ```
-The `finance` account's hash resisted the wordlist — a longer/less-common password isn't present in `rockyou.txt`, illustrating that wordlist attacks are only as good as password strength and predictability, not the cracking speed of unsalted MD5.
+The lab says the `finance` hash resisted the wordlist. In real life it wouldn't: it's the MD5 of `12345678`, which is in `rockyou.txt`. The point of the lab still holds though, a wordlist only finds passwords that are in it.
 
 ## Answers
 | Q | Question | Answer |
@@ -67,6 +67,6 @@ The `finance` account's hash resisted the wordlist — a longer/less-common pass
 
 ## Takeaways
 - Unsalted MD5 is effectively a lookup problem: identical plaintexts always produce identical hashes, so common/weak passwords fall to a wordlist (or even a rainbow table) almost instantly.
-- Salting each password individually defeats precomputed/rainbow-table attacks and forces per-hash cracking — it doesn't stop wordlist attacks against weak passwords outright, but it removes the ability to crack many accounts at once from a shared precomputed table.
-- The `finance` account surviving the same wordlist shows that password *strength/uniqueness*, not hash strength alone, is what defeats a wordlist attack in practice — the two controls (salting, password strength) address different parts of the threat.
+- Salting each password individually defeats precomputed/rainbow-table attacks and forces per-hash cracking. It doesn't stop wordlist attacks against weak passwords outright, but it removes the ability to crack many accounts at once from a shared precomputed table.
+- Salting and strong passwords solve different problems. A salt stops precomputed tables, and a long unusual password is what beats a wordlist.
 - Modern practice: use a slow, purpose-built password hash (bcrypt, scrypt, Argon2) with per-user salting, never fast general-purpose hashes like raw MD5/SHA1 for password storage.

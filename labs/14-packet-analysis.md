@@ -1,7 +1,7 @@
-# Lab 14 — Packet Analysis: Reading Traffic Like an Analyst
+# Lab 14 · Packet Analysis: Reading Traffic Like an Analyst
 
 **Category:** Network Traffic Analysis
-**Environment:** TechBiz Security Academy — simulated practice range
+**Environment:** TechBiz Security Academy, simulated practice range
 **Evidence:** `capture.pcap` from the incident
 
 ## Objectives
@@ -76,7 +76,7 @@ A? www.techbiz-sec.com
 A? ntp.ubuntu.com
 >> A domain queried on a fixed interval is classic C2 beaconing.
 ```
-A domain being queried at a precise, fixed 60-second interval (214 times over the capture) is a textbook C2 beaconing pattern — legitimate DNS lookups don't repeat with clockwork regularity.
+A domain queried every 60 seconds is a common sign of beaconing, because normal DNS lookups don't repeat that regularly. The lab's count looks off though: a 22 minute capture only fits about 22 queries at that rate, not 214.
 
 ## Answers
 | Q | Question | Answer |
@@ -88,6 +88,6 @@ A domain being queried at a precise, fixed 60-second interval (214 times over th
 | q5 | Flag | `TBS{cleartext_protocols_leak}` |
 
 ## Takeaways
-- FTP (and other legacy plaintext protocols — Telnet, unencrypted HTTP, POP3/IMAP without TLS) send credentials in the clear over the wire. Anyone with visibility into the traffic path — a compromised switch, a rogue access point, an on-path attacker — can trivially recover them with nothing more than a packet capture.
+- FTP (and other plaintext protocols like Telnet, HTTP, and POP3/IMAP without TLS) send credentials in the clear over the wire. Anyone with visibility into the traffic path (a compromised switch, a rogue access point, an on-path attacker) can trivially recover them with nothing more than a packet capture.
 - The fix is simple and non-negotiable: replace plaintext protocols with their encrypted equivalents (SFTP/FTPS instead of FTP, HTTPS instead of HTTP, IMAPS/POP3S instead of unencrypted mail).
-- Fixed-interval DNS queries to an unfamiliar domain are one of the most reliable low-level indicators of C2 beaconing — malware implants commonly "call home" on a set schedule for tasking, and that regularity stands out clearly against normal, bursty user-driven DNS traffic once you look at query timing rather than just query volume.
+- Fixed-interval DNS queries to an unfamiliar domain are one of the most reliable low-level indicators of C2 beaconing. Malware often "calls home" on a schedule, and that regularity stands out clearly against normal, bursty user-driven DNS traffic once you look at query timing rather than just query volume.
