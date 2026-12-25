@@ -27,7 +27,7 @@ whoami
 id
 groups
 ```
-`whoami` gives the current username. `id` gives UID, GID, and all group memberships in one shot. `groups` lists just the group names.
+`whoami` gives the current username. `id` gives UID, GID, and all group memberships in one go. `groups` lists just the group names.
 
 ### 4. Search the filesystem with `find`
 ```bash
@@ -70,14 +70,14 @@ netstat -tulnp   # older tool, may need net-tools installed
 
 ## Related finding: unsafe cron script permissions
 
-While running this checklist during Lab 13 (Linux Privilege Escalation), `find` and `ls -l` surfaced `/opt/backup.sh`, root-owned but world-writable (`-rwxrwxrwx`, `777`) and executed by a root cron job every 5 minutes:
+While running this checklist during Lab 13 (Linux Privilege Escalation), `find` and `ls -l` showed `/opt/backup.sh`, root-owned but world-writable (`-rwxrwxrwx`, `777`) and executed by a root cron job every 5 minutes:
 
 ```bash
 ls -l /opt/backup.sh
 # -rwxrwxrwx 1 root root ... /opt/backup.sh
 ```
 
-This is a textbook privilege-escalation vector: root-owned + world-writable + executed by a privileged scheduled process = any unprivileged local user can edit the script to run arbitrary commands as root on the next cron tick (e.g. adding themselves to `sudo`, spawning a reverse shell). See `13-linux-privilege-escalation.md` for the full exploitation chain.
+This is a common privilege-escalation vector: root-owned + world-writable + executed by a privileged scheduled process = any unprivileged local user can edit the script to run arbitrary commands as root on the next cron tick (e.g. adding themselves to `sudo`, spawning a reverse shell). See `13-linux-privilege-escalation.md` for the full exploitation chain.
 
 **Fix:** cron scripts and any file executed by a privileged process should be root-owned *and* restrictively permissioned (`chmod 750` or stricter), never world-writable.
 

@@ -21,7 +21,7 @@ sqli 1'
 ERROR 1064 (42000): You have an error in your SQL syntax; check the manual
 that corresponds to your MySQL 5.7.33 server version...
 ```
-The unescaped single quote broke the query. The `id` parameter is directly concatenated into SQL. The error message also disclosed the database engine and version.
+The unescaped single quote broke the query. The `id` parameter is directly concatenated into SQL. The error message also showed the database engine and version.
 
 ### 2. Determine column count
 ```

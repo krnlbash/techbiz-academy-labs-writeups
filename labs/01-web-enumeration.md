@@ -34,7 +34,7 @@ User-agent: *
 Disallow: /admin-portal/
 Disallow: /backup/
 ```
-Ironically, disallowing crawlers from a path is a strong signal to a human attacker about exactly where to look.
+Disallowing crawlers from a path is a strong signal to a human attacker about exactly where to look.
 
 ### 3. Brute-force directories
 ```bash
@@ -67,6 +67,6 @@ $DB_PASS = 'Summer2024!';
 | q5 | Flag | `TBS{backup_files_leak_creds}` |
 
 ## Takeaways
-- `robots.txt` frequently discloses the exact paths an operator wanted hidden.
-- Backup files with predictable extensions (`.bak`, `.old`) left inside the webroot are a recurring, low-effort source of credential disclosure.
+- `robots.txt` often discloses the exact paths an operator wanted hidden.
+- Backup files with predictable extensions (`.bak`, `.old`) left inside the webroot are a common source of credential disclosure.
 - `X-Powered-By` and verbose `Server` headers give an attacker free reconnaissance. Both should be stripped or minimized in production configs.

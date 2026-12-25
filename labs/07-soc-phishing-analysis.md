@@ -79,6 +79,6 @@ TBS{spf_fail_lookalike_domain}
 
 ## Takeaways
 - All three authentication mechanisms failing simultaneously (SPF fail, no DKIM, DMARC fail) is an extremely strong phishing signal on its own, before even reading the body.
-- Domain age (6 days old) combined with a lookalike hostname is a classic newly-registered-domain (NRD) indicator commonly used in threat intel scoring.
+- Domain age (6 days old) combined with a lookalike hostname is a classic newly-registered-domain (NRD) indicator often used in threat intel scoring.
 - Always compare visible link text against the actual `href` target. Display text is attacker-controlled and proves nothing about the real destination.
 - Response order matters: block/quarantine the sending domain org-wide first to protect other recipients, then purge delivered copies, then reset credentials for anyone confirmed to have clicked.

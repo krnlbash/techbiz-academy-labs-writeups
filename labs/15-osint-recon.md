@@ -49,7 +49,7 @@ vpn.example-corp.com      203.0.113.12
 dev.example-corp.com      203.0.113.44   <-- non-production
 legacy.example-corp.com   203.0.113.45
 ```
-`dev.example-corp.com` stands out as a forgotten/non-production environment. These are frequently under-hardened compared to production and a common entry point.
+`dev.example-corp.com` stands out as a forgotten/non-production environment. These are often under-hardened compared to production and a common entry point.
 
 ### 4. Email address format
 ```
@@ -93,7 +93,7 @@ TBS{public_data_is_attack_surface}
 | q5 | Flag | `TBS{public_data_is_attack_surface}` |
 
 ## Takeaways
-- Passive reconnaissance (WHOIS, DNS records, certificate transparency logs, public code repositories, breach-data aggregators) builds a substantial attack surface picture without ever sending a single packet to the target's own infrastructure, which is precisely why it doesn't require prior authorization the way active scanning does.
+- Passive reconnaissance (WHOIS, DNS records, certificate transparency logs, public code repositories, breach-data aggregators) builds a good picture without ever sending a single packet to the target's own infrastructure, which is precisely why it doesn't require prior authorization the way active scanning does.
 - A missing DMARC record, even with SPF/DKIM present, leaves a meaningful spoofing gap. All three should be configured together (SPF + DKIM + DMARC with an enforcement policy) for real protection.
 - Forgotten subdomains (`dev.`, `legacy.`, `staging.`) are worth a close look, because they often get less patching and monitoring than production.
-- Public code repositories are a recurring source of hardcoded secrets, internal hostnames, and infrastructure details. Even a single old commit (`deploy.sh` here) can leak information long after the "current" state of a repo looks clean.
+- Public code repositories are a common source of hardcoded secrets, internal hostnames, and infrastructure details. Even a single old commit (`deploy.sh` here) can leak information long after the "current" state of a repo looks clean.

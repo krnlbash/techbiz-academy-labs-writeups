@@ -33,7 +33,7 @@ Acquisition : 9f2c...a11e
 Recomputed  : 9f2c...a11e
 [+] MATCH — evidence integrity intact.
 ```
-Recomputing and comparing the hash proves the image has not been altered since acquisition. This is what makes the evidence defensible/admissible; a mismatch would mean the chain of custody is broken.
+Recomputing and comparing the hash proves the image has not been altered since acquisition. This is what makes it usable as evidence; a mismatch would mean the chain of custody is broken.
 
 ### 3. List files including deleted entries
 ```
@@ -85,6 +85,6 @@ timeline
 | q5 | Flag | `TBS{deleted_is_not_gone}` |
 
 ## Takeaways
-- Hashing the acquired image immediately and re-verifying before analysis is a foundational forensic principle: it proves the evidence hasn't been tampered with and preserves chain-of-custody defensibility, especially if findings ever need to hold up legally.
-- "Deleting" a file on most filesystems only removes the directory/metadata pointer to it. The actual data blocks remain on disk (in unallocated space) until overwritten by new writes. This is why deleted files are frequently recoverable in forensic investigations, sometimes long after deletion.
-- Building a unified artefact timeline (correlating process execution, persistence creation, exfiltration, and deletion events) is what turns isolated findings into a coherent incident narrative, essential for both root-cause analysis and any legal/HR follow-up.
+- Hashing the acquired image immediately and re-verifying before analysis is a basic forensics rule: it proves the evidence hasn't been tampered with and preserves chain-of-custody defensibility, especially if findings ever need to hold up legally.
+- "Deleting" a file on most filesystems only removes the directory/metadata pointer to it. The actual data blocks remain on disk (in unallocated space) until overwritten by new writes. This is why deleted files are often recoverable in forensic investigations, sometimes long after deletion.
+- Building a unified artefact timeline (correlating process execution, persistence creation, exfiltration, and deletion events) is what turns isolated findings into a clear story, essential for both root-cause analysis and any legal/HR follow-up.

@@ -88,6 +88,6 @@ A domain queried every 60 seconds is a common sign of beaconing, because normal 
 | q5 | Flag | `TBS{cleartext_protocols_leak}` |
 
 ## Takeaways
-- FTP (and other plaintext protocols like Telnet, HTTP, and POP3/IMAP without TLS) send credentials in the clear over the wire. Anyone with visibility into the traffic path (a compromised switch, a rogue access point, an on-path attacker) can trivially recover them with nothing more than a packet capture.
-- The fix is simple and non-negotiable: replace plaintext protocols with their encrypted equivalents (SFTP/FTPS instead of FTP, HTTPS instead of HTTP, IMAPS/POP3S instead of unencrypted mail).
+- FTP (and other plaintext protocols like Telnet, HTTP, and POP3/IMAP without TLS) send credentials in the clear over the wire. Anyone with visibility into the traffic path (a compromised switch, a rogue access point, an on-path attacker) can easily recover them with nothing more than a packet capture.
+- The fix is simple: replace plaintext protocols with their encrypted equivalents (SFTP/FTPS instead of FTP, HTTPS instead of HTTP, IMAPS/POP3S instead of unencrypted mail).
 - Fixed-interval DNS queries to an unfamiliar domain are one of the most reliable low-level indicators of C2 beaconing. Malware often "calls home" on a schedule, and that regularity stands out clearly against normal, bursty user-driven DNS traffic once you look at query timing rather than just query volume.

@@ -34,7 +34,7 @@ suid
 /bin/mount
 /usr/bin/nmap  <-- unusual
 ```
-`nmap` carrying the SUID bit is highly unusual and itself a separate escalation vector (older nmap versions support an interactive mode that can spawn a root shell). Flagged for hardening even though it wasn't the path exploited here.
+`nmap` carrying the SUID bit is unusual and itself a separate escalation vector (older nmap versions support an interactive mode that can spawn a root shell). Flagged for hardening even though it wasn't the path exploited here.
 
 ### 3. Review scheduled jobs
 ```
@@ -94,6 +94,6 @@ harden
 
 ## Takeaways
 - Root is almost never won through a novel exploit. It's almost always a misconfiguration: an overly permissive `sudo` rule, a needlessly SUID binary, or a privileged process trusting a file an unprivileged user can modify.
-- [GTFOBins](https://gtfobins.github.io/) is the standard reference for which common Unix binaries can be abused for privilege escalation when granted excess sudo/SUID rights. Checking `sudo -l` output and SUID listings against it should be a reflexive first step on any Linux box.
-- A root-owned cron job pointing at a world-writable script is functionally identical to giving every local user root. The fix is simple and should be routine: `chmod 750` (or stricter) on any script executed by a privileged scheduler, and audit ownership/permissions on everything root touches on a schedule.
-- Least privilege is the unifying theme across every vector found in this lab. Each one is a case of a capability granted more broadly than the actual need required.
+- [GTFOBins](https://gtfobins.github.io/) is the standard reference for which common Unix binaries can be abused for privilege escalation when granted excess sudo/SUID rights. Checking `sudo -l` output and SUID listings against it should be the first step on any Linux box.
+- A root-owned cron job pointing at a world-writable script is the same as giving every local user root. The fix is simple and should be routine: `chmod 750` (or stricter) on any script executed by a privileged scheduler, and audit ownership/permissions on everything root touches on a schedule.
+- Least privilege is what ties together every vector found in this lab. Each one is a case of a capability granted more broadly than the actual need required.

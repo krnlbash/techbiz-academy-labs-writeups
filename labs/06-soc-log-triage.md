@@ -69,6 +69,6 @@ TBS{brute_force_then_success}
 | q5 | Flag | `TBS{brute_force_then_success}` |
 
 ## Takeaways
-- A high volume of `FAILED` entries from a single source IP against multiple usernames (`admin`, `administrator`, `root`...) followed by a `SUCCESS` is the textbook signature of a password spray / brute-force that eventually landed.
+- A high volume of `FAILED` entries from a single source IP against multiple usernames (`admin`, `administrator`, `root`...) followed by a `SUCCESS` is the usual signature of a password spray / brute-force that eventually landed.
 - The immediately-following `sudo tar` command against `/srv/finance` shows the attacker moved straight to data staging post-compromise, worth flagging in the timeline for scope of impact.
 - MFA is the single control that would have stopped this outright: even with a correctly guessed password, the login would fail without the second factor.

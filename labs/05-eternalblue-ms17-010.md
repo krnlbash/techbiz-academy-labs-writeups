@@ -83,4 +83,4 @@ remediation
 ## Takeaways
 - EternalBlue is what WannaCry and NotPetya used to spread. It needs no login and lands as SYSTEM, which is why it did so much damage.
 - Always run the check first. This kind of bug can crash the service or the whole host.
-- Remediation is straightforward and highly effective: patch (MS17-010), and disable SMBv1 entirely wherever it isn't a hard dependency. It should not be running on any modern network.
+- Remediation is simple: patch (MS17-010), and disable SMBv1 entirely wherever it isn't a hard dependency. It should not be running on any modern network.
